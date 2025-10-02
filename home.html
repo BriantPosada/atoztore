@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A to Z Store</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        header {
+            background-color: #2563eb;
+            color: white;
+            padding: 1rem;
+            text-align: center;
+        }
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+        }
+        header p {
+            margin: 0.5rem 0;
+            font-size: 1.2rem;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+        .product-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .product-card img {
+            max-width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+        .product-card h2 {
+            font-size: 1.5rem;
+            margin: 0 0 0.5rem;
+        }
+        .product-card p {
+            margin: 0.3rem 0;
+            color: #666;
+        }
+        .error {
+            display: none;
+            color: #dc2626;
+            text-align: center;
+            margin-top: 1rem;
+            font-size: 1.1rem;
+        }
+        footer {
+            background-color: #1f2937;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            margin-top: 2rem;
+        }
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 1.5rem;
+            }
+            header p {
+                font-size: 1rem;
+            }
+            .container {
+                padding: 1rem;
+            }
+            .product-card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>A to Z Store</h1>
+            <p>¡Encuentra todo lo que necesitas!</p>
+        </div>
+    </header>
+    <main class="container">
+        <div id="products" class="products">
+            <!-- Productos se insertarán aquí -->
+        </div>
+        <div id="error" class="error"></div>
+    </main>
+    <footer>
+        <p>&copy; 2025 A to Z Store. Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        async function fetchProducts() {
+            const productsContainer = document.getElementById('products');
+            const errorContainer = document.getElementById('error');
+
+            try {
+                const response = await fetch('http://localhost:8000/storage');
+                if (!response.ok) {
+                    throw new Error('Error al conectar con la API');
+                }
+                const data = await response.json();
+
+                if (Object.keys(data).length === 0) {
+                    errorContainer.textContent = 'No hay productos disponibles.';
+                    errorContainer.style.display = 'block';
+                    return;
+                }
+
+                productsContainer.innerHTML = '';
+                for (const [name, info] of Object.entries(data)) {
+                    const productCard = document.createElement('div');
+                    productCard.className = 'product-card';
+                    productCard.innerHTML = `
+                        <img src="${info.image}" alt="${name}">
+                        <h2>${name}</h2>
+                        <p>Unidades: ${info.units}</p>
+                        <p>Valor: ${info.value}</p>
+                        <p>${info.description}</p>
+                    `;
+                    productsContainer.appendChild(productCard);
+                }
+            } catch (error) {
+                errorContainer.textContent = `Error: ${error.message}`;
+                errorContainer.style.display = 'block';
+            }
+        }
+
+        window.onload = fetchProducts;
+    </script>
+</body>
+</html>

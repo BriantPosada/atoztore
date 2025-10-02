@@ -1,0 +1,14 @@
+{
+  "red apple": {
+    "units": "1000",
+    "value": "1",
+    "description": "Fresh and really juicy red apple, perfect for matutine snack",
+    "image": "/assets/red-apple.png"
+  },
+  "green apple": {
+    "units": "1000",
+    "value":"1",
+    "description":"Fresh and really juicy green apple, perfect for matutine snack",
+    "image":"/assets/red-apple.png"
+  }
+}
